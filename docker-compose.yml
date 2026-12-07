@@ -1,0 +1,20 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: focusflow-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: focusflow
+      POSTGRES_USER: focusflow
+      POSTGRES_PASSWORD: 1234
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - focusflow_data:/var/lib/postgresql/data
+
+volumes:
+  focusflow_data:
