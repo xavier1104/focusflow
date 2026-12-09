@@ -9,7 +9,7 @@ import jakarta.persistence.*;
 public class GoalEntity {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column (nullable = false, length = 255)
     private String title;

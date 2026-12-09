@@ -1,6 +1,9 @@
 package com.focusflow.goal;
 
 import org.springframework.stereotype.Service;
+
+import jakarta.transaction.Transactional;
+
 import java.util.List;
 
 @Service 
@@ -12,10 +15,6 @@ public class GoalService {
     }
 
     public GoalEntity createGoal(GoalRequest request){
-        if(request.title() == null || request.title().isBlank()){
-            throw new IllegalArgumentException("目標名稱不能為空");
-        }
-
         GoalEntity goal = new GoalEntity(
             request.title(),
             request.priority()
@@ -27,14 +26,18 @@ public class GoalService {
         return goalJpaRepository.findAll();
     }
 
+    @Transactional 
     public GoalEntity updateGoal(Long id, GoalRequest request){
-        if(request.title() == null || request.title().isBlank()){
-            throw new IllegalArgumentException("目標名稱不能為空");
-        }
-
-        GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()-> new IllegalArgumentException("找不到目標"));
+        GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()-> new GoalNotFoundException("找不到目標"));
         goal.update(request.title(), request.priority());
 
         return goalJpaRepository.save(goal);
+    }
+
+    @Transactional 
+    public void deleteGoal(Long id){
+        GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()-> new GoalNotFoundException("找不到目標"));
+
+        goalJpaRepository.delete(goal);
     }
 }
