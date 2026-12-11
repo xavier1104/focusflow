@@ -17,6 +17,10 @@ public class GoalEntity {
     @Column (nullable = false)
     private Integer priority;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private GoalCategoryEntity category;
+
     @Column (
         name = "created_at",
         nullable = false,
@@ -27,9 +31,10 @@ public class GoalEntity {
 
     protected GoalEntity(){}
 
-    public GoalEntity(String title, Integer priority){
+    public GoalEntity(String title, Integer priority, GoalCategoryEntity category){
         this.title = title;
         this.priority = priority;
+        this.category = category;
     }
 
     public Long getId(){
@@ -48,8 +53,13 @@ public class GoalEntity {
         return createdAt;
     }
 
-    public void update(String title, Integer priority){
+    public GoalCategoryEntity getCategory(){
+        return category;
+    }
+
+    public void update(String title, Integer priority, GoalCategoryEntity category){
         this.title = title;
         this.priority = priority;
+        this.category = category;
     }
 }

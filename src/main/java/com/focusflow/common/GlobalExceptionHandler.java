@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.focusflow.goal.GoalNotFoundException;
+import com.focusflow.goal.GoalCategoryNotFoundException;
 
 @RestControllerAdvice 
 public class GlobalExceptionHandler {
@@ -23,6 +24,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler (GoalNotFoundException.class)
     public ResponseEntity<ApiResponse<Void>> handleGoalNotFound(
         GoalNotFoundException exception
+    ){
+        ApiResponse<Void> response = ApiResponse.error(exception.getMessage());
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(response);
+    }
+
+    @ExceptionHandler (GoalCategoryNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleGoalCatetoryNotFound(
+        GoalCategoryNotFoundException exception
     ){
         ApiResponse<Void> response = ApiResponse.error(exception.getMessage());
         return ResponseEntity
