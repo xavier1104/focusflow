@@ -49,7 +49,7 @@ public class GoalService {
 
     @Transactional 
     public GoalEntity updateGoal(Long id, GoalRequest request){
-        GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()-> new GoalNotFoundException("找不到目標"));
+        GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()-> new GoalNotFoundException());
         GoalCategoryEntity category = goalCategoryRepository.findById(request.categoryId()).orElseThrow(() -> new GoalCategoryNotFoundException("找不到目標分類"));
         goal.update(request.title(), request.priority(), category);
 
@@ -58,7 +58,7 @@ public class GoalService {
 
     @Transactional 
     public void deleteGoal(Long id){
-        GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()-> new GoalNotFoundException("找不到目標"));
+        GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()-> new GoalNotFoundException());
 
         goalJpaRepository.delete(goal);
     }

@@ -1,6 +1,5 @@
 package com.focusflow.milestone;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.focusflow.goal.GoalEntity;
@@ -30,6 +29,9 @@ public class MilestoneEntity {
         updatable = false
     )
     private LocalDateTime createdAt;
+
+    @Column(nullable = false)
+    private Boolean completed = false;
 
     protected MilestoneEntity(){}
 
@@ -63,8 +65,16 @@ public class MilestoneEntity {
         return createdAt;
     }
 
+    public Boolean getCompleted(){
+        return completed;
+    }
+
     public void update(String title, Integer weight){
         this.title = title;
         this.weight = weight;
+    }
+
+    public void updateCompleted(Boolean completed){
+        this.completed = completed;
     }
 }

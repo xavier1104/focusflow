@@ -41,7 +41,7 @@ public class MilestoneService {
         MilestoneRequest request
     ){
         GoalEntity goal = goalJpaRepository.findById(goalId)
-            .orElseThrow(() -> new GoalNotFoundException("找不到目標"));
+            .orElseThrow(() -> new GoalNotFoundException());
 
         List<MilestoneEntity> milestones = 
             milestoneRepository.findByGoal_Id(goalId);
@@ -62,7 +62,77 @@ public class MilestoneService {
         );
 
         MilestoneEntity savedMilestone = milestoneRepository.saveAndFlush(milestone);
-        entityManager.refresh(milestone);
+        entityManager.refresh(savedMilestone);
+
+        return MilestoneResponse.from(savedMilestone);
+    }
+
+    @Transactional
+    public MilestoneResponse updateMilestone(
+        Long goalId,
+        Long milestoneId,
+        MilestoneRequest request
+    ){
+       goalJpaRepository.findById(goalId)
+            .orElseThrow(() -> new GoalNotFoundException());
+
+        MilestoneEntity milestone = milestoneRepository.findById(milestoneId)
+            .filter(item -> item.getGoal().getId().equals(goalId))
+            .orElseThrow(() -> new MilestoneNotFoundException());
+
+        List<MilestoneEntity> otherMilestones = 
+            milestoneRepository.findByGoal_IdAndIdNot(goalId, milestoneId);
+
+        int currentWeight = otherMilestones
+            .stream()
+            .mapToInt(MilestoneEntity::getWeight)
+            .sum();
+
+        int newTotalWeight = currentWeight + request.weight();
+
+        if(newTotalWeight > 100){
+            throw new IllegalArgumentException("里程碑總和權重不能超過100");
+        }
+
+        milestone.update(request.title(), request.weight());
+        MilestoneEntity savedMilestone = milestoneRepository.saveAndFlush(milestone);
+
+        entityManager.refresh(savedMilestone);
+
+        return MilestoneResponse.from(savedMilestone);
+    }
+
+    @Transactional
+    public void deleteMilestone(
+        Long goalId,
+        Long milestoneId
+    ){
+        goalJpaRepository.findById(goalId)
+            .orElseThrow(() -> new GoalNotFoundException());
+
+        MilestoneEntity milestone = milestoneRepository.findById(milestoneId)
+            .filter(item -> item.getGoal().getId().equals(goalId))
+            .orElseThrow(() -> new MilestoneNotFoundException());
+
+        milestoneRepository.delete(milestone);
+    }
+
+    @Transactional
+    public MilestoneResponse updateMilestoneCompleted(
+        Long goalId,
+        Long milestoneId,
+        MilestoneCompletedRequest request
+    ){
+        goalJpaRepository.findById(goalId)
+            .orElseThrow(() -> new GoalNotFoundException());
+
+        MilestoneEntity milestone = milestoneRepository.findById(milestoneId)
+            .filter(item -> item.getGoal().getId().equals(goalId))
+            .orElseThrow(() -> new MilestoneNotFoundException());
+
+        milestone.updateCompleted(request.completed());
+
+        MilestoneEntity savedMilestone = milestoneRepository.saveAndFlush(milestone);
 
         return MilestoneResponse.from(savedMilestone);
     }

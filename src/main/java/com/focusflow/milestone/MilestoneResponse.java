@@ -7,7 +7,8 @@ public record MilestoneResponse(
     Long goalId,
     String title,
     Integer weight,
-    LocalDateTime createdAt
+    LocalDateTime createdAt,
+    Boolean completed
 ) {
     public static MilestoneResponse from(MilestoneEntity entity){
         return new MilestoneResponse(
@@ -15,7 +16,8 @@ public record MilestoneResponse(
             entity.getGoal().getId(), 
             entity.getTitle(),
             entity.getWeight(),
-            entity.getCreatedAt()
+            entity.getCreatedAt(),
+            entity.getCompleted()
         );
     }
 }

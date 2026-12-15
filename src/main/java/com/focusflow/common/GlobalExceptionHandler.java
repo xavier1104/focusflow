@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.focusflow.goal.GoalNotFoundException;
+import com.focusflow.milestone.MilestoneNotFoundException;
 import com.focusflow.goal.GoalCategoryNotFoundException;
 
 @RestControllerAdvice 
@@ -55,5 +56,15 @@ public class GlobalExceptionHandler {
         return ResponseEntity
             .status(HttpStatus.BAD_REQUEST)
             .body(ApiResponse.error(message));
+    }
+
+    @ExceptionHandler (MilestoneNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleMilestoneNotFound(
+        MilestoneNotFoundException exception
+    ){
+        ApiResponse<Void> response = ApiResponse.error(exception.getMessage());
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(response);
     }
 }
