@@ -59,4 +59,13 @@ public class GoalController {
         goalService.deleteGoal(id);
         return ApiResponse.success("刪除目標成功", null);
     }
+
+    @GetMapping("/{goalId}/progress")
+    public ApiResponse<GoalProgressResponse> getGoalProgress(
+        @PathVariable Long goalId
+    ){
+        GoalProgressResponse response = goalService.getGoalProgress(goalId);
+
+        return ApiResponse.success("取得目標進度成功", response);
+    }
 }
