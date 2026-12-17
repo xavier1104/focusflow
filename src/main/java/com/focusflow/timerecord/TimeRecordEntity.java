@@ -80,4 +80,16 @@ public class TimeRecordEntity {
     public LocalDateTime getCreatedAt(){
         return createdAt;
     }
+
+    public void update(
+        Integer durationMinutes,
+        String note,
+        LocalDateTime startedAt,
+        LocalDateTime endedAt
+    ){
+        this.durationMinutes = durationMinutes;
+        this.note = note;
+        this.startedAt = startedAt;
+        this.endedAt = endedAt;
+    }
 }

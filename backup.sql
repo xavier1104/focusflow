@@ -7,6 +7,15 @@
 -- Dumped from database version 17.12 (Debian 17.12-1.pgdg13+1)
 -- Dumped by pg_dump version 17.12 (Debian 17.12-1.pgdg13+1)
 
+BEGIN;
+
+DROP SCHEMA IF EXISTS public CASCADE;
+
+CREATE SCHEMA public;
+
+GRANT ALL ON SCHEMA public TO focusflow;
+GRANT ALL ON SCHEMA public TO public;
+
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -359,6 +368,8 @@ ALTER TABLE ONLY public.time_records
 --
 -- PostgreSQL database dump complete
 --
+
+COMMIT;
 
 \unrestrict Mwmh6O24Q0RYKsQkZmdSVGD9SFcdzJA8kq7J2RS3RPdbutkBd4QCjgZOxcQxfdU
 
