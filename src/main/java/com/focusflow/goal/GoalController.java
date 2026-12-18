@@ -68,4 +68,13 @@ public class GoalController {
 
         return ApiResponse.success("取得目標進度成功", response);
     }
+
+    @GetMapping("/{goalId}/dashboard")
+    public ApiResponse<GoalDashboardResponse> getGoalDashboard(
+        @PathVariable Long goalId
+    ){
+        GoalDashboardResponse response = goalService.getGoalDashboard(goalId);
+
+        return ApiResponse.success("取得目標儀表板成功", response);
+    }
 }

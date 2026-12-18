@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.focusflow.milestone.MilestoneEntity;
 import com.focusflow.milestone.MilestoneRepository;
+import com.focusflow.timerecord.TimeRecordRepository;
 
 import java.util.List;
 
@@ -16,6 +17,7 @@ public class GoalService {
     private final GoalJpaRepository goalJpaRepository;
     private final GoalCategoryRepository goalCategoryRepository;
     private final MilestoneRepository milestoneRepository;
+    private final TimeRecordRepository timeRecordRepository;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -23,11 +25,13 @@ public class GoalService {
     public GoalService(
         GoalJpaRepository goalJpaRepository, 
         GoalCategoryRepository goalCategoryRepository,
-        MilestoneRepository milestoneRepository
+        MilestoneRepository milestoneRepository,
+        TimeRecordRepository timeRecordRepository
     ){
         this.goalJpaRepository = goalJpaRepository;
         this.goalCategoryRepository = goalCategoryRepository;    
         this.milestoneRepository = milestoneRepository;
+        this.timeRecordRepository = timeRecordRepository;
     }
 
     @Transactional
@@ -93,6 +97,24 @@ public class GoalService {
             totalWeight,
             completedWeight,
             progress
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public GoalDashboardResponse getGoalDashboard(Long goalId){
+        GoalEntity goal = goalJpaRepository.findById(goalId).orElseThrow(GoalNotFoundException::new);
+
+        GoalProgressResponse goalProgress = getGoalProgress(goalId);
+
+        Long totalDurationMinutes = timeRecordRepository.sumDurationByGoalId(goalId);
+        Double totalDurationHours = Math.round(totalDurationMinutes / 60.0 * 100.0) / 100.0;
+        
+        return new GoalDashboardResponse(
+            goal.getId(),
+            goal.getTitle(),
+            goalProgress.progress(),
+            totalDurationMinutes,
+            totalDurationHours
         );
     }
 }
