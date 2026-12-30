@@ -77,4 +77,13 @@ public class GoalController {
 
         return ApiResponse.success("取得目標儀表板成功", response);
     }
+
+    @GetMapping("/{goalId}")
+    public ApiResponse<GoalResponse> getGoal(
+        @PathVariable Long goalId
+    ){
+        GoalResponse response = goalService.getGoalById(goalId);
+
+        return ApiResponse.success("取得目標成功", response);
+    }
 }

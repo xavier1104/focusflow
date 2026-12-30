@@ -57,6 +57,13 @@ public class GoalService {
         return goalJpaRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
+    public GoalResponse getGoalById(Long id){
+        GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()->new GoalNotFoundException());
+
+        return GoalResponse.from(goal);
+    }
+
     @Transactional 
     public GoalEntity updateGoal(Long id, GoalRequest request){
         GoalEntity goal = goalJpaRepository.findById(id).orElseThrow(()-> new GoalNotFoundException());
